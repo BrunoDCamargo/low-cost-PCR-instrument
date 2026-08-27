@@ -1,4 +1,60 @@
-# low-cost-PCR-instrument
-A low-cost PCR instrument for molecular disease diagnostics based on customized printed circuit boards
+# Low-Cost PCR Instrument
 
-Firmware and software related to an article that describes the fabrication of a low-cost Polymerase Chain Reaction (PCR) instrument to detect diseases. In order to reduce the instrument price and simplify construction we developed an alternative fabrication process, transforming conventional printed circuit boards (PCB) in heating elements, avoiding the use of aluminum heating/cooling blocks and peltier devices. To cool down the reaction a simple computer fan was used. The vial holder was also fabricated using two double side PCB boards assembled in a sandwich-like configuration. The bottom PCB has a resistance of 0.9 Ω used to heat the reaction mix, while the top layer has a resistance of 1.1 Ω to heat the vial body, preventing vapor condensation. The top board was maintained at ~ 110 ± 1 °C during all cycles. The final device was able to heat and cool down the reaction at rates of ~2.0 °C/s, a rate comparable to commercial thermocyclers. An SMD NTC thermistor was used as temperature sensors, and a PID (proportional–integral–derivative) control algorithm was implemented to acquire and precisely control the temperature. We also discuss how the instrument is calibrated. The device was tested successfully for the amplification of T. pallidum (Syphilis) bacterial DNA and Zika virus RNA samples, showing similar performance to a commercial PCR instrument. 
+A low-cost PCR instrument for molecular diagnostics built around **customized printed circuit board heaters**, embedded temperature control, and a supervisory interface.
+
+This repository contains the firmware, hardware documentation, and supervisory project associated with the instrument described in the 2024 *Biosensors* article [A low-cost PCR instrument for molecular disease diagnostics based on customized printed circuit board heaters](https://www.mdpi.com/2079-6374/14/3/128).
+
+## The idea
+
+Conventional thermocyclers commonly use machined aluminum blocks and Peltier devices for heating and cooling. This project explored a simpler construction in which double-sided PCBs act directly as heating elements.
+
+The vial holder uses two PCB layers in a sandwich configuration:
+
+- the bottom PCB, with approximately `0.9 Ω`, heats the reaction mixture;
+- the top PCB, with approximately `1.1 Ω`, heats the vial body to reduce condensation;
+- a computer fan provides active cooling.
+
+During the reported experiments, the top board was maintained at approximately `110 ± 1 °C`.
+
+## System architecture
+
+```text
+Temperature sensors
+       ↓
+Arduino firmware
+       ↓
+PID temperature control
+       ↓
+PCB heating elements + cooling fan
+       ↕
+Modbus communication
+       ↕
+Elipse E3 supervisory interface
+```
+
+The firmware uses NTC temperature sensing and PID control for thermal cycling. The Arduino application also communicates with the Elipse E3 supervisory system through Modbus.
+
+## Reported performance
+
+The published instrument achieved heating and cooling rates of approximately **2.0 °C/s**. It was tested with amplification of *Treponema pallidum* DNA and Zika virus RNA samples, with performance reported as similar to a commercial PCR instrument under the evaluated conditions.
+
+## Repository contents
+
+- [`Arduino/`](Arduino/) contains the embedded firmware, including PID control, thermal-cycle logic, sensor acquisition, fan control, and Modbus communication.
+- [`Hardware/`](Hardware/) contains the bill of materials and electrical schematic.
+- [`Elipse E3/`](Elipse%20E3/) contains the supervisory application project.
+
+## Technical highlights
+
+- PCB-based resistive heating instead of a conventional aluminum heating block
+- PID-based thermal control
+- NTC temperature sensing
+- forced-air cooling with a computer fan
+- Modbus communication between the embedded controller and supervisory software
+- calibration routines implemented in firmware
+
+## Publication
+
+**A low-cost PCR instrument for molecular disease diagnostics based on customized printed circuit board heaters**  
+*Biosensors*, 2024  
+[Read the article](https://www.mdpi.com/2079-6374/14/3/128)
