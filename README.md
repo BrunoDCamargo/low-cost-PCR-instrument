@@ -2,7 +2,7 @@
 
 A low-cost PCR instrument for molecular diagnostics built around **customized printed circuit board heaters**, embedded temperature control, and a supervisory interface.
 
-This repository contains the firmware, hardware documentation, and supervisory project associated with the instrument described in the 2024 *Biosensors* article [A low-cost PCR instrument for molecular disease diagnostics based on customized printed circuit board heaters](https://www.mdpi.com/2079-6374/14/3/128).
+This repository contains the firmware, hardware documentation, and supervisory project associated with the instrument described in the 2021 *Biomedical Microdevices* article [A low-cost PCR instrument for molecular disease diagnostics based on customized printed circuit board heaters](https://doi.org/10.1007/s10544-021-00563-2).
 
 ## The idea
 
@@ -56,5 +56,5 @@ The published instrument achieved heating and cooling rates of approximately **2
 ## Publication
 
 **A low-cost PCR instrument for molecular disease diagnostics based on customized printed circuit board heaters**  
-*Biosensors*, 2024  
-[Read the article](https://www.mdpi.com/2079-6374/14/3/128)
+*Biomedical Microdevices*, 2021  
+[Read the article](https://doi.org/10.1007/s10544-021-00563-2)
